@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1536" viewBox="0 0 2048 1536">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6ee"/>
+      <stop offset="0.55" stop-color="#ffeef1"/>
+      <stop offset="1" stop-color="#f6ecff"/>
+    </linearGradient>
+    <linearGradient id="drapeL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9bfd1"/>
+      <stop offset="1" stop-color="#f3a6bd"/>
+    </linearGradient>
+    <linearGradient id="drapeR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9bfd1"/>
+      <stop offset="1" stop-color="#f3a6bd"/>
+    </linearGradient>
+    <linearGradient id="medal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdfb"/>
+      <stop offset="1" stop-color="#ffe7ee"/>
+    </linearGradient>
+    <linearGradient id="lock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b06b7b"/>
+      <stop offset="1" stop-color="#8a4a5a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 底色 -->
+  <rect x="0" y="0" width="2048" height="1536" fill="url(#bg)"/>
+
+  <!-- 柔和光斑 -->
+  <circle cx="190" cy="240" r="300" fill="#ffe0e8" opacity="0.75"/>
+  <circle cx="1880" cy="1260" r="360" fill="#eadfff" opacity="0.65"/>
+  <circle cx="1800" cy="220" r="170" fill="#fff0d6" opacity="0.8"/>
+  <circle cx="210" cy="1300" r="190" fill="#ffe7f0" opacity="0.8"/>
+
+  <!-- 顶部垂帘花边 -->
+  <path d="M0,0 H2048 V150 C1900,246 1760,120 1600,192 C1440,262 1320,110 1150,182 C1000,244 900,82 750,172 C620,252 480,100 320,172 C200,222 90,160 0,212 Z" fill="#f8bcd0"/>
+  <path d="M0,0 H2048 V110 C1880,190 1740,84 1600,142 C1450,204 1310,64 1150,132 C1000,192 890,40 750,122 C620,196 470,56 320,122 C190,178 90,110 0,160 Z" fill="#fbd5e0" opacity="0.92"/>
+  <circle cx="120" cy="176" r="14" fill="#fff6ee"/>
+  <circle cx="330" cy="150" r="12" fill="#fff6ee"/>
+  <circle cx="560" cy="168" r="12" fill="#fff6ee"/>
+  <circle cx="760" cy="140" r="12" fill="#fff6ee"/>
+  <circle cx="980" cy="164" r="12" fill="#fff6ee"/>
+  <circle cx="1200" cy="150" r="12" fill="#fff6ee"/>
+  <circle cx="1420" cy="168" r="12" fill="#fff6ee"/>
+  <circle cx="1660" cy="142" r="12" fill="#fff6ee"/>
+  <circle cx="1900" cy="176" r="14" fill="#fff6ee"/>
+
+  <!-- 左右帘幕 -->
+  <path d="M0,150 C270,310 340,780 220,1536 H0 Z" fill="url(#drapeL)" opacity="0.92"/>
+  <path d="M2048,150 C1778,310 1708,780 1828,1536 H2048 Z" fill="url(#drapeR)" opacity="0.92"/>
+  <path d="M52,196 C230,380 280,820 190,1420" fill="none" stroke="#e58fa9" stroke-width="8" stroke-linecap="round" opacity="0.75"/>
+  <path d="M132,186 C290,400 330,860 240,1450" fill="none" stroke="#fbd2de" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <path d="M1996,196 C1818,380 1768,820 1858,1420" fill="none" stroke="#e58fa9" stroke-width="8" stroke-linecap="round" opacity="0.75"/>
+  <path d="M1916,186 C1758,400 1718,860 1808,1450" fill="none" stroke="#fbd2de" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- 中央徽章：锁 + 爱心 -->
+  <circle cx="1024" cy="640" r="286" fill="#f7c3d3" opacity="0.55"/>
+  <circle cx="1024" cy="640" r="262" fill="url(#medal)" stroke="#f2a9c0" stroke-width="14"/>
+  <circle cx="1024" cy="640" r="224" fill="#ffe4ec"/>
+  <circle cx="1024" cy="640" r="224" fill="none" stroke="#f8c6d6" stroke-width="6"/>
+  <circle cx="1024" cy="640" r="200" fill="#fff8f4"/>
+  <!-- 锁环 -->
+  <path d="M976,620 V566 A48,48 0 0 1 1072,566 V620" fill="none" stroke="url(#lock)" stroke-width="26" stroke-linecap="round"/>
+  <!-- 锁体 -->
+  <rect x="940" y="612" width="168" height="146" rx="32" fill="url(#lock)"/>
+  <rect x="956" y="628" width="136" height="16" rx="8" fill="#ffffff" opacity="0.18"/>
+  <!-- 钥匙孔 -->
+  <circle cx="1024" cy="674" r="20" fill="#fff6ee"/>
+  <rect x="1014" y="684" width="20" height="42" rx="10" fill="#fff6ee"/>
+  <!-- 徽章周围的小爱心与星点 -->
+  <path d="M702,404 C680,376 646,396 646,424 C646,458 684,482 702,502 C720,482 758,458 758,424 C758,396 724,376 702,404 Z" fill="#f59ab8" opacity="0.85"/>
+  <path d="M1346,470 C1328,446 1298,464 1298,488 C1298,518 1332,540 1346,556 C1360,540 1394,518 1394,488 C1394,464 1364,446 1346,470 Z" fill="#c8b4f4" opacity="0.85"/>
+  <path d="M760,902 C744,880 718,896 718,918 C718,944 746,964 760,980 C774,964 802,944 802,918 C802,896 776,880 760,902 Z" fill="#c8b4f4" opacity="0.7"/>
+  <path d="M1306,892 C1290,870 1264,886 1264,908 C1264,934 1292,954 1306,970 C1320,954 1348,934 1348,908 C1348,886 1322,870 1306,892 Z" fill="#f59ab8" opacity="0.7"/>
+  <!-- 四角星 -->
+  <path d="M560,560 L570,586 L596,596 L570,606 L560,632 L550,606 L524,596 L550,586 Z" fill="#ffcf7a"/>
+  <path d="M1510,540 L1520,566 L1546,576 L1520,586 L1510,612 L1500,586 L1474,576 L1500,566 Z" fill="#ffcf7a"/>
+  <path d="M560,860 L568,880 L588,888 L568,896 L560,916 L552,896 L532,888 L552,880 Z" fill="#f59ab8"/>
+  <path d="M1500,840 L1508,860 L1528,868 L1508,876 L1500,896 L1492,876 L1472,868 L1492,860 Z" fill="#c8b4f4"/>
+  <circle cx="640" cy="720" r="10" fill="#f8c6d6"/>
+  <circle cx="1408" cy="700" r="10" fill="#f8c6d6"/>
+  <circle cx="640" cy="440" r="9" fill="#c8b4f4" opacity="0.8"/>
+  <circle cx="1420" cy="400" r="9" fill="#f59ab8" opacity="0.8"/>
+
+  <!-- 底部留白带（对话文本叠在这上面，保持高对比、不被花纹干扰） -->
+  <path d="M0,1236 C300,1200 520,1268 820,1244 C1120,1220 1380,1272 1680,1238 C1850,1220 1960,1240 2048,1228 V1536 H0 Z" fill="#fffaf5" opacity="0.94"/>
+  <path d="M0,1236 C300,1200 520,1268 820,1244 C1120,1220 1380,1272 1680,1238 C1850,1220 1960,1240 2048,1228" fill="none" stroke="#f6c3d3" stroke-width="8" opacity="0.9"/>
+  <rect x="944" y="1290" width="160" height="44" rx="22" fill="#f7bfd1" opacity="0.85"/>
+  <circle cx="984" cy="1312" r="8" fill="#fffaf5"/>
+  <circle cx="1024" cy="1312" r="8" fill="#fffaf5"/>
+  <circle cx="1064" cy="1312" r="8" fill="#fffaf5"/>
+</svg>

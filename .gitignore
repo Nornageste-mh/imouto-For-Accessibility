@@ -1,0 +1,80 @@
+# ============================================================================
+#  本仓库**只**放补丁自己的源码、文档与许可文本。
+#  游戏资源、游戏脚本、剧情文本、反编译产物、截图、存档、日志与私有工具一律禁止入库。
+#  下面的规则是**兜底**：就算误敲了 `git add .`，也不会把东西提交上去。
+# ============================================================================
+
+# ---- 游戏本体与资源（本仓库从不包含）----
+*.rpa
+*.rpyc
+*.rpymc
+*.exe
+*.dll
+*.so
+*.dylib
+*.pak
+*.bundle
+*.assets
+*.resS
+*.resource
+*.unity3d
+*.xp3
+game/saves/
+game/cache/
+steam_appid.txt
+
+# ---- 剧情 / 脚本 / 反编译产物 ----
+decompiled/
+dump/
+scripts_out/
+*.decompiled
+*.il
+*.dump
+story/
+game/story/
+
+# ---- 音频、图片与字体资源（矢量遮罩 privacy_cover.svg 是补丁自身资产，白名单放行）----
+*.ogg
+*.wav
+*.mp3
+*.flac
+*.wmv
+*.mp4
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp
+*.otf
+*.ttf
+!src/game/a11y_assets/privacy_cover.svg
+shots/
+screenshots/
+
+# ---- 运行日志、探针与诊断转储（可能夹带剧情原文或本地路径）----
+*.log
+*a11y_speech.log
+*_diag.txt
+*_res.txt
+*_report.txt
+errors.txt
+traceback.txt
+log.txt
+
+# ---- 安装/发布临时产物 ----
+a11y_manifest.json
+deploy_plan.json
+out/
+tmp/
+dist/
+*.zip
+*.7z
+SHA256SUMS.txt
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+*.swp
