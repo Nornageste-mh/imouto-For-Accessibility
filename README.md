@@ -6,8 +6,8 @@
 用 Ren'Py 原生焦点系统补全键盘操作，并带一个可选的矢量隐私遮罩。
 **不修改游戏任何原文件，不包含任何游戏资源。**
 
-- 当前版本：**0.1.0.0-EXP-1**（实验版本，见 `CHANGELOG.md`）
-- 发布包：`imouto-a11y-v0.1.0.0-EXP-1.zip`（GitHub Releases 附件，覆盖式；包内 `imouto-a11y-docs/SHA256SUMS.txt` 列出逐文件哈希）
+- 当前版本：**0.1.0.0-EXP-2**（实验版本，见 `CHANGELOG.md`）
+- 发布包：`imouto-a11y-v0.1.0.0-EXP-2.zip`（GitHub Releases 附件，覆盖式；包内 `imouto-a11y-docs/SHA256SUMS.txt` 列出逐文件哈希）
 
 > ## 🎮 关于本作
 >
@@ -90,7 +90,11 @@
   无副作用复探；先开游戏后开 NVDA 会自动接上；NVDA 中途退出自动降级并记日志。
 - **隐私保护（`Alt+Shift+P`）**：开启后用一张**矢量图片**盖住画面展示层（CG、立绘、场景画面，
   含额外内容补丁内的图像），对话/选项/菜单 UI 仍可见可用；鉴赏屏另用 overlay 守卫屏整屏遮住。
-  不写存档、不持久化（每次启动默认关闭）。
+  不写存档、不持久化（每次启动默认关闭）。遮罩是只在运行期按 `privacy_on` 状态渲染的叠层屏幕
+  （`a11y_privacy_layer_screen`），**不会写入存档/回滚记录**；重启或读档后默认关闭即恢复原画面。
+  旧版（≤0.1.0.0-EXP-1）存档里遗留的遮罩图片会被自动清理，不需要再开关一次隐私。
+  隐私开启时保存的存档缩略图是当时的截图（含遮罩，用于保护 CG 不进入缩略图），不会自动还原；
+  游戏内画面在隐私关闭时仍是原图。
 - **不改游戏文件**：不替换 `.rpa`、不写存档、不写注册表；所有修改仅在 `game/a11y_platform/`、
   `game/a11y_assets/` 与游戏根新增的少量文件里，可一键卸载。
 
@@ -136,7 +140,7 @@
 步骤（覆盖式 zip，无安装程序）：
 
 1. **完全退出游戏**（包括后台进程）。
-2. 下载 Release 附件 `imouto-a11y-v0.1.0.0-EXP-1.zip`，解压到任意临时目录。
+2. 下载 Release 附件 `imouto-a11y-v0.1.0.0-EXP-2.zip`，解压到任意临时目录。
 3. 把解压出来的**全部文件和文件夹**复制到游戏根目录
    （Steam 常见路径为 `...\steamapps\common\imouto\`），提示覆盖同名文件时选择**替换**。
 4. 启动游戏。进入标题后应听到控件朗读；查看游戏根目录的 `a11y_speech.log`：
@@ -333,7 +337,7 @@ src/
     03_menu.rpy                 选项整组播报、控件文本解析与标签本地化入口
     04_focus.rpy                焦点/菜单/特殊屏周期播报与心跳
     05_keys.rpy                 Keymap（F5/F8–F11/方向键/Alt+Shift+P 等）、滑杆直调、原生焦点透传
-    06_privacy.rpy              隐私遮罩层（master 与 transient 之间）与鉴赏屏守卫
+    06_privacy.rpy              隐私遮罩：运行期叠层屏幕（不落存档）+ 鉴赏屏守卫 + 旧存档遗留清理
     07_compliance.rpy           启动前检查（IP/时区、隐私询问；公开说明见上文）
     08_ui_localization.rpy      控件标签表（ja/zh_cn）、alt 别名、action 语义
 docs/                           公开文档（安装与还原/控件与朗读/隐私保护/启动前检查与隐私/构建与验证）
@@ -346,7 +350,7 @@ licenses/                       NVDA Controller Client 许可原文
 2. `init -1800` 选择语音后端（NVDA→SAPI→日志），强制关闭引擎自语音并接管 `config.tts_function`；
 3. `init -1700` 挂 `config.say_menu_text_filter`（原样返回），把每句文本挂起；下一拍再补说话人；
 4. `init -1600` 解析选项屏（整组 `push` 进缓冲区）、主菜单、输入框/确认框等特殊屏；
-5. `init -1500` 登记 `config.periodic_callbacks` 心跳：对话/菜单/焦点/隐私遮罩兜底；
+5. `init -1500` 登记 `config.periodic_callbacks` 心跳：对话/菜单/焦点/隐私遮罩兜底；隐私遮罩显隐只由运行期 `A11yHost.privacy_on` 决定（`config.interact_callbacks` + 周期同步，不写入存档场景）；
 6. `init 1200` 追加 `config.underlay`：拦截组（F5/F8–F11/Alt+M/F6/Alt+Q/F7/Alt+Shift+P/Tab）与
    透传组（方向键：输入框透传、滑杆直调、其余返回 `None` 交引擎原生焦点）；
 7. `init -1350`（08）标签表与语义解析；`init 1300` 启动前检查（联网前先弹隐私询问；`compile/lint` 等维护命令跳过）。

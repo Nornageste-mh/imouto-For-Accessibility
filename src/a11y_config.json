@@ -1,5 +1,5 @@
 {
-  "_comment": "imouto-a11y 0.1.0.0-EXP-1 配置文件（随包默认值，一般无需修改；重新部署会覆盖为默认）",
+  "_comment": "imouto-a11y 0.1.0.0-EXP-2 配置文件（随包默认值，一般无需修改；重新部署会覆盖为默认）",
   "try_load_localization_terms": true,
   "region_override": "",
   "privacy_consent": "",

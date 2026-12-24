@@ -1,7 +1,7 @@
-妹调教日记 无障碍覆盖层（imouto-a11y） 0.1.0.0-EXP-1
+妹调教日记 无障碍覆盖层（imouto-a11y） 0.1.0.0-EXP-2
 ====================================================================
 
-补丁版本 : 0.1.0.0-EXP-1
+补丁版本 : 0.1.0.0-EXP-2
 覆盖层   : Ren'Py 8.5.3 松散 .rpy 覆盖层（由自动 Demo 输出程序与 AI 共同迭代完成）
 目标游戏 : 妹调教日记（imouto，Steam AppID 4286110）
 语音后端 : NVDA（随包 x64 nvdaControllerClient64.dll）→ SAPI（wscript a11y_say.vbs）→ 日志
@@ -49,7 +49,9 @@
    - 标签表在 game/a11y_platform/08_ui_localization.rpy（_A11Y_L10N / _A11Y_ALT_ALIASES）。
 
 4) 隐私保护（组合键 Alt+Shift+P）
-   - 按一次开启、再按一次关闭，即时生效，不写存档/不持久化（每次启动默认关闭）。
+   - 按一次开启、再按一次关闭，即时生效，不写存档/不持久化（每次启动默认关闭）。遮罩是只在运行期
+     按状态渲染的叠层屏幕，不写入存档/回滚记录；重启或读档后默认关闭即恢复原画面，旧版存档里
+     遗留的遮罩图片会被自动清理。
    - 开启后在 master 与 transient 之间插入 a11y_privacy 层，显示矢量图片
      game/a11y_assets/privacy_cover.svg（2048×1536，Ren'Py 8.5 原生 SVG 渲染），盖住
      CG、立绘、场景画面（含额外内容补丁内的图像）；对话文本、选项、菜单在 screens 层，
