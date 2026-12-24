@@ -6,8 +6,8 @@
 用 Ren'Py 原生焦点系统补全键盘操作，并带一个可选的矢量隐私遮罩。
 **不修改游戏任何原文件，不包含任何游戏资源。**
 
-- 当前版本：**0.1.0.0-EXP-2**（实验版本，见 `CHANGELOG.md`）
-- 发布包：`imouto-a11y-v0.1.0.0-EXP-2.zip`（GitHub Releases 附件，覆盖式；包内 `imouto-a11y-docs/SHA256SUMS.txt` 列出逐文件哈希）
+- 当前版本：**0.1.0.1**（见 `CHANGELOG.md`）
+- 发布包：`imouto-a11y-v0.1.0.1.zip`（GitHub Releases 附件，覆盖式；包内 `imouto-a11y-docs/SHA256SUMS.txt` 列出逐文件哈希）
 
 > ## 🎮 关于本作
 >
@@ -95,6 +95,12 @@
   旧版（≤0.1.0.0-EXP-1）存档里遗留的遮罩图片会被自动清理，不需要再开关一次隐私。
   隐私开启时保存的存档缩略图是当时的截图（含遮罩，用于保护 CG 不进入缩略图），不会自动还原；
   游戏内画面在隐私关闭时仍是原图。
+- **文字打码（0.1.0.1）**：开启隐私保护后，显示层文字默认**全部打码**（非空白字符显示为 `■`，
+  保留空白/换行），与图片遮罩同一开关（`Alt+Shift+P`）生效；只改画面，朗读仍照常念原文。
+  可选**关键词打码**：`a11y_config.json` 的 `privacy_text_mode` 设为 `tokens`，并在
+  `privacy_token_hash_file` 指定的本地文件（默认游戏根目录 `a11y_sensitive_tokens.txt`）每行放一个
+  敏感词的 SHA-256 摘要（NFKC + casefold 归一化后的 64 位十六进制）。源码、仓库与安装包不保存任何
+  敏感词原文或内置摘要；该文件缺失/为空时自动退回全部打码。`Alt+Shift+P` 状态仍不写存档。
 - **不改游戏文件**：不替换 `.rpa`、不写存档、不写注册表；所有修改仅在 `game/a11y_platform/`、
   `game/a11y_assets/` 与游戏根新增的少量文件里，可一键卸载。
 
@@ -140,7 +146,7 @@
 步骤（覆盖式 zip，无安装程序）：
 
 1. **完全退出游戏**（包括后台进程）。
-2. 下载 Release 附件 `imouto-a11y-v0.1.0.0-EXP-2.zip`，解压到任意临时目录。
+2. 下载 Release 附件 `imouto-a11y-v0.1.0.1.zip`，解压到任意临时目录。
 3. 把解压出来的**全部文件和文件夹**复制到游戏根目录
    （Steam 常见路径为 `...\steamapps\common\imouto\`），提示覆盖同名文件时选择**替换**。
 4. 启动游戏。进入标题后应听到控件朗读；查看游戏根目录的 `a11y_speech.log`：
@@ -156,7 +162,7 @@
 <游戏根>\README-A11Y.txt                     包内快速说明
 <游戏根>\uninstall.ps1                       卸载脚本（只删登记且未改动的文件）
 <游戏根>\a11y_manifest.json                 安装清单（逐文件 SHA-256）
-<游戏根>\game\a11y_platform\*.rpy            覆盖层源码（00_contract … 08_ui_localization）
+<游戏根>\game\a11y_platform\*.rpy            覆盖层源码（00_contract … 09_text_privacy）
 <游戏根>\game\a11y_assets\privacy_cover.svg  矢量隐私遮罩（SVG）
 <游戏根>\imouto-a11y-docs\                   可选文档/许可/SHA256SUMS（可删，不影响运行）
 ```
@@ -340,6 +346,7 @@ src/
     06_privacy.rpy              隐私遮罩：运行期叠层屏幕（不落存档）+ 鉴赏屏守卫 + 旧存档遗留清理
     07_compliance.rpy           启动前检查（IP/时区、隐私询问；公开说明见上文）
     08_ui_localization.rpy      控件标签表（ja/zh_cn）、alt 别名、action 语义
+    09_text_privacy.rpy         文字隐私打码：默认全部打码；tokens 模式读 SHA-256 黑名单（只改显示）
 docs/                           公开文档（安装与还原/控件与朗读/隐私保护/启动前检查与隐私/构建与验证）
 licenses/                       NVDA Controller Client 许可原文
 ```

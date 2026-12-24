@@ -7,8 +7,9 @@
 #   Ren'Py   : 8.5.3.26051504（Python 3）
 #   生成器   : gala11y-forge-renpy 0.1.0.0 (2026-12-20)
 #
-# 红线：本补丁只"读"游戏状态，不改变任何显示文本与流程。
-#       say filter 必须原样返回（见 02_dialogue.rpy）。
+# 红线：本补丁只"读"游戏状态；story 流程不改。
+#       say filter 必须原样返回（见 02_dialogue.rpy）；隐私打码只在
+#       config.replace_text 的显示层替换（见 09_text_privacy.rpy），不进入原文。
 # ═══════════════════════════════════════════════════════════════════════════
 
 init -1850 python:
@@ -22,8 +23,8 @@ init -1850 python:
     import time
     import codecs
 
-    _A11Y_PATCH_VERSION = "0.1.0.0-EXP-2"
-    _A11Y_BUILD = "imouto-a11y 0.1.0.0-EXP-2 (2026-12-24)"
+    _A11Y_PATCH_VERSION = "0.1.0.1"
+    _A11Y_BUILD = "imouto-a11y 0.1.0.1 (2026-12-24)"
     _A11Y_GAME_NAME = "imouto"
     _A11Y_ENGINE_VERSION = "8.5.3.26051504"
     _A11Y_PY2 = sys.version_info[0] == 2
