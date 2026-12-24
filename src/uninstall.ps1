@@ -1,4 +1,4 @@
-# imouto-a11y 0.1.0.0 uninstaller (generated file; ASCII-only on purpose).
+# imouto-a11y 0.1.0.0-EXP-1 uninstaller (generated file; ASCII-only on purpose).
 # 1) Delete only files registered in a11y_manifest.json whose SHA256 still matches.
 #    Modified files are kept unless -Force is given.
 # 2) Clean Ren'Py *.rpyc caches under game/a11y_platform and game/a11y_assets,

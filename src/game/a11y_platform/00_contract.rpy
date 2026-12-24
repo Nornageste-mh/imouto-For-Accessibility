@@ -22,8 +22,8 @@ init -1850 python:
     import time
     import codecs
 
-    _A11Y_PATCH_VERSION = "0.1.0.0"
-    _A11Y_BUILD = "imouto-a11y 0.1.0.0 (2026-12-21)"
+    _A11Y_PATCH_VERSION = "0.1.0.0-EXP-1"
+    _A11Y_BUILD = "imouto-a11y 0.1.0.0-EXP-1 (2026-12-24)"
     _A11Y_GAME_NAME = "imouto"
     _A11Y_ENGINE_VERSION = "8.5.3.26051504"
     _A11Y_PY2 = sys.version_info[0] == 2

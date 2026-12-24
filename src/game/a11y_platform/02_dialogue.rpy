@@ -25,6 +25,10 @@
 #     “有配音”必须按【当前这一句的逐句绑定】判断；不能看 cs2_pcm_0 是否仍在播——
 #     上一句语音还没播完就切到无配音台词（主角/旁白）时通道仍在播旧语音，
 #     会把无配音台词误判成“有配音”而跳过朗读。
+#   · 0.1.0.0-EXP-1：游戏用 assets/full/audio/missing/pcm_*.wav（0.1 秒全静音占位）
+#     顶替缺失语音，但 voice_bindings 里仍登记这些路径（410 句、39 场景，主要是大婶/俊成/
+#     同学/路人/MFD 等小角色；him 13 句、nek 1 句）。绑定指向这类占位 = 实际没有真人语音，
+#     按无配音照常朗读；只有真实 OGG 绑定才算“有配音”。
 #   · 台词播报统一走 A11yRepeat（见 01_speech.rpy）：先入缓冲区再播报。
 # ═══════════════════════════════════════════════════════════════════════════
 
@@ -36,6 +40,27 @@ init -1700 python:
     _A11Y_SPEAK_WHEN_VOICED = False
     _A11Y_VOICE_CHANNELS = ("voice", "cs2_pcm_0")
 
+    def _a11y_voice_path_is_placeholder(path):
+        """该语音绑定是否是游戏顶替“缺失语音”的静音占位。
+
+        游戏资源里 assets/full/audio/missing/ 下的 pcm_*.wav 全是同一个 844 字节、
+        0.1 秒、8kHz 单声道 8bit 全静音（样本全 0x80）的占位文件；voice_bindings 仍登记
+        它们（patch2 的 voice_bindings.json 里 410 条），cs2_say_prepare 也照常写入
+        cs2_last_voice。这种句子实际听不到任何人声 → 视为无配音，照常朗读。
+        """
+        try:
+            s = _a11y_u(path).replace("\\", "/").strip().lower()
+            if not s:
+                return True
+            if "/audio/missing/" in s:
+                return True
+            base = s.rsplit("/", 1)[-1]
+            if base.startswith("pcm_") and base.endswith(".wav"):
+                return True
+            return False
+        except Exception:
+            return False
+
     def _a11y_voice_playing():
         """本句是否有配音。
 
@@ -44,6 +69,8 @@ init -1700 python:
         store.cs2_last_voice（无配音为 None），绑定表在 store.cs2_voice_bindings。
         判定【以当前句的逐句绑定为准】，不看 cs2_pcm_0 是否还在播上一句——
         上一句语音未播完时切到无配音台词（主角/旁白）会被误判为“有配音”而漏读。
+        0.1.0.0-EXP-1：绑定指向 assets/full/audio/missing/ 下的静音占位 WAV
+        （pcm_*.wav，顶替缺失语音）时也算“无配音”，照常朗读。
         只有拿不到当前句信息（如非剧情界面/引擎早期）时才回退看通道。
         """
         try:
@@ -59,24 +86,28 @@ init -1700 python:
                     row = vb.get(scene)
                     if row is None or not hasattr(row, "get"):
                         return False
-                    if row.get(str(index)):
-                        return True
-                    if row.get(index):
-                        return True
-                    return False
+                    bound = row.get(str(index)) or row.get(index)
+                    if not bound:
+                        return False
+                    if _a11y_voice_path_is_placeholder(bound):
+                        return False   # 缺失语音的静音占位 → 实际无配音，照常朗读
+                    return True
                 # 绑定表不可用：cs2_say_prepare 写入的 cs2_last_voice 就是当前句绑定
-                return bool(getattr(st, "cs2_last_voice", None))
+                lv = getattr(st, "cs2_last_voice", None)
+                return bool(lv) and not _a11y_voice_path_is_placeholder(lv)
         except Exception:
             pass
         # 回退：拿不到当前句信息时才看通道/最近绑定
         for _ch in _A11Y_VOICE_CHANNELS:
             try:
-                if renpy.audio.music.get_playing(_ch):
+                _playing = renpy.audio.music.get_playing(_ch)
+                if _playing and not _a11y_voice_path_is_placeholder(_playing):
                     return True
             except Exception:
                 pass
         try:
-            if getattr(st, "cs2_last_voice", None):
+            _lv = getattr(st, "cs2_last_voice", None)
+            if _lv and not _a11y_voice_path_is_placeholder(_lv):
                 return True
         except Exception:
             pass
